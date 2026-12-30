@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LUMEN">
+<meta name="description" content="手動調整、ヒストグラム、ピーキング、連写、長秒合成を備えたブラウザカメラ。撮影データは端末内で処理します。">
+<title>LUMEN — マニュアルカメラ</title>
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css"><link rel="preload" as="image" href="tokyo.jpg">
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.1"/><g id="blades"></g></svg><span>LUMEN</span></div>
+  <nav id="tools" aria-label="撮影ツール">
+    <button id="light" title="ライト" data-i="flashOff"></button>
+    <button id="timer" title="セルフタイマー" data-i="timer"></button>
+    <button id="ratio" title="アスペクト比"><span>FULL</span></button>
+    <button id="grid" title="グリッド" data-i="grid"></button>
+    <button id="hist" title="ヒストグラム" data-i="hist"></button>
+  </nav>
+  <div class="headEnd"><button id="connect"><span data-i="camera"></span><span id="connectText">カメラを起動</span></button>
+  <button id="gear" title="設定" data-i="settings"></button></div>
+</header>
+<main>
+  <section id="stage" aria-label="ファインダー">
+   <div id="finder">
+    <video id="video" playsinline muted autoplay disablepictureinpicture></video>
+    <canvas id="image" aria-label="撮影プレビュー"></canvas>
+    <div id="lines"><i></i><i></i><i></i><i></i></div>
+    <div id="level" hidden><b></b></div>
+    <div id="target"><span></span><span></span><span></span><span></span></div>
+    <div id="topLeft"><button id="source" title="映像の情報">デモ</button><span id="flags"></span></div>
+    <canvas id="graph" width="300" height="132" aria-label="輝度ヒストグラム"></canvas>
+    <div id="zoom" aria-label="ズーム"></div>
+    <button id="assist" data-i="sliders" title="画づくり"></button>
+    <button id="expand" data-i="expand" title="ファインダーを拡大"></button>
+    <div id="count" hidden></div>
+    <div id="blink"></div>
+    <button id="minimalShot" title="シャッター"></button>
+   </div>
+  </section>
+  <section id="console" aria-label="撮影設定">
+    <div class="sectionTitle"><h1>撮影設定</h1><button id="reset" title="撮影設定をリセット"><span data-i="reset"></span>リセット</button></div>
+    <div id="params"></div>
+    <div id="adjust">
+     <div id="readout"><button id="auto">AUTO</button><output id="value"></output><button id="singleReset" data-i="reset" title="この項目をリセット"></button></div>
+     <div id="dial"><div id="ticks"></div><div id="labels"></div><b id="needle"></b><input id="slider" type="range" min="0" max="18" step="1" value="9" aria-label="露出補正"></div>
+     <div id="note" hidden></div>
+    </div>
+    <div id="capture">
+     <div id="modes" aria-label="撮影モード"><button data-mode="burst">連写</button><button data-mode="photo" class="chosen">写真</button><button data-mode="long">長秒</button></div>
+     <div id="actions"><button id="album" title="ギャラリー"><span data-i="picture"></span></button>
+       <button id="shot" title="シャッター"></button>
+       <button id="swap" title="カメラを切り替え" data-i="flip"></button>
+     </div>
+    </div>
+  </section>
+</main></div>
+<dialog id="sheet"><div class="heading"><h2 id="sheetTitle"></h2><button id="close" data-i="x" title="閉じる"></button></div><div id="sheetBody"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>
