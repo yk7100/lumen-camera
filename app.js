@@ -79,8 +79,11 @@ function layout(){
  const w=$('stage').clientWidth,h=$('stage').clientHeight
  if(!w||!h)return
  let a=w/h
- if(cfg.ratio!=='FULL'){
-  const [x,y]=cfg.ratio.split(':').map(Number);a=w<h?y/x:x/y
+ if(cfg.ratio==='元比率'){
+  const [x,y]=sourceSize(cam.live?cam.video:sample)
+  if(x&&y)a=x/y
+ }else if(cfg.ratio!=='FULL'){
+  const [x,y]=cfg.ratio.split(':').map(Number);a=window.innerHeight>window.innerWidth?y/x:x/y
  }
  frame.style.width=Math.min(w,h*a)+'px';frame.style.height=Math.min(h,w/a)+'px'
  aspect=a;dirty=true
@@ -117,7 +120,8 @@ function animate(now){
  if(cfg.zebra||cfg.peak)processFrame(c,{zebra:cfg.zebra,peak:cfg.peak})
  lastDraw=now;dirty=false
 }
-sample.onload=()=>dirty=true;sample.src='tokyo.jpg'
+sample.onload=layout;sample.src='tokyo.jpg'
+cam.video.onresize=layout
 new ResizeObserver(layout).observe($('stage'))
 window.addEventListener('resize',layout)
 function target(x=.5,y=.5){
@@ -147,7 +151,7 @@ on('light',()=>{
  cam.light=!cam.light;cam.apply('light');update()
 })
 on('timer',()=>choices('セルフタイマー',[0,2,3,5,10],cfg.timer,n=>n?n+'秒':'オフ',v=>cfg.timer=v))
-on('ratio',()=>choices('アスペクト比',['FULL','4:3','3:2','16:9','1:1'],cfg.ratio,n=>n==='FULL'?'FULL　画面に合わせる':n,v=>cfg.ratio=v))
+on('ratio',()=>choices('アスペクト比',['FULL','元比率','4:3','3:2','16:9','1:1'],cfg.ratio,n=>n==='FULL'?'FULL　画面に合わせる':n==='元比率'?'元比率　映像の縦横比を維持':n,v=>cfg.ratio=v))
 on('grid',()=>{cfg.grid=cfg.grid?0:1;savePrefs();update()})
 on('hist',()=>{cfg.hist=!cfg.hist;savePrefs();update()})
 on('expand',()=>{

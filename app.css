@@ -109,7 +109,10 @@ p{font-size:14px;line-height:1.7;color:#b7b8c0;margin:12px 0;white-space:pre-lin
  nav button svg,#gear svg{width:21px;height:21px}#gear{margin-right:-9px}#connect{font-size:13px;min-height:34px;padding:0 14px;gap:6px}#connect span[data-i]{width:17px;height:17px}
  main{display:flex;flex-direction:column;gap:8px}#stage{flex:1;border-radius:0}#finder{border-radius:0}
  #console{margin:0 auto;width:min(100%,610px);padding:0 12px;gap:4px}
- #sheet,#sheet.tone{margin:auto auto 0;width:100%;max-width:620px;border-radius:22px 22px 0 0;padding:0 18px max(22px,env(safe-area-inset-bottom))}#sheet.tone{max-height:48dvh}
+ #sheet,#sheet.tone,#sheet.gallery{margin:auto auto 0;width:100%;max-width:min(620px,100vw);border-radius:22px 22px 0 0;padding:0 18px max(22px,env(safe-area-inset-bottom))}#sheet.tone{max-height:48dvh}
+ #sheet.gallery #large{display:block;max-height:45dvh}
+ .group button{min-width:0;font-size:14px;gap:5px}
+ @media(max-width:355px){.group button{padding:7px 4px;font-size:13px}}
  .clean #minimalShot{top:auto;right:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(50%)}.clean #zoom{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 92px)}
 }
 @media(orientation:portrait) and (max-height:735px){
@@ -120,5 +123,9 @@ p{font-size:14px;line-height:1.7;color:#b7b8c0;margin:12px 0;white-space:pre-lin
  header{display:flex;justify-content:space-between;height:45px;padding:0 7px}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(252px,34vw,325px);gap:8px}#console{margin:0;padding:0;width:auto}#tools{gap:1px}#tools button{width:38px;height:40px}.brand span{display:none}#connect{min-height:33px;font-size:12px}#params{height:46px}#capture,#console{gap:1px}#modes button{width:25%}#shot{width:60px}#readout{height:34px}#adjust{padding-bottom:1px}#zoom button{width:31px;height:31px}#graph{width:78px}#finder{--g:8px}#assist,#expand{width:34px;height:34px}
 }
 @media(max-height:355px) and (orientation:landscape){#shot{width:51px}#console{gap:0}#params{height:40px}#dial{height:32px}#labels{display:none}#modes button{min-height:31px}}
+@media(orientation:landscape) and (max-height:520px){
+ #notice{bottom:auto;top:50px;left:max(12px,env(safe-area-inset-left));transform:none;max-width:calc(100vw - clamp(252px,34vw,325px) - 38px - env(safe-area-inset-left) - env(safe-area-inset-right));font-size:13px;padding:9px 12px}
+ #sheet.gallery #large{max-height:35dvh}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
